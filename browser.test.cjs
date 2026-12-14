@@ -115,3 +115,17 @@ test('both editions ship identical translations with all English keys',()=>{
         assert.equal(locale.examples.length,4);
     }
 });
+
+test('both editions use the same project ID and release their highlight names',()=>{
+    const b=browser();
+    b.field.value='example';
+    b.save.onclick();
+    b.go('/channels/1/2');
+    const id='QM-30A01D56-2E67-430D';
+    assert.deepEqual([...b.layers.keys()],[0,1,2,3].map(n=>id+'-group-'+n));
+    assert.ok(b.panel.children.some(el=>el.title?.includes(id)));
+    const desktop=require('node:fs').readFileSync('./QuietMark.plugin.js','utf8');
+    assert.ok(desktop.includes("const PROJECT_ID = '"+id+"';"));
+    b.go('/channels/@me/1');
+    assert.equal(b.layers.size,0);
+});

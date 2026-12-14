@@ -3,7 +3,7 @@
 **Highlight words and phrases in Discord.** Four colors, local rules, no chat archive.  
 **Подсветка слов и фраз в Discord.** Четыре цвета, локальные правила, без архива переписки.
 
-[Discord Web · Tampermonkey](QuietMark.user.js) · [Desktop · BetterDiscord](QuietMark.plugin.js) · [Русский](#русский) · [License](LICENSE) · v1.1.1
+[Discord Web · Tampermonkey](QuietMark.user.js) · [Desktop · BetterDiscord](QuietMark.plugin.js) · [Русский](#русский) · [License](LICENSE) · v1.1.2
 
 <p align="center">
   <a href="docs/desktop.png"><img src="docs/desktop.png" width="48%" alt="BetterDiscord demo highlighting deadline in yellow and C++ in blue"></a>
@@ -49,6 +49,25 @@ Choose **Automatic**, **English** or **Русский**. Add one phrase per line
   <a href="docs/settings-en.png"><img src="docs/settings-en.png" width="40%" alt="QuietMark desktop settings in English"></a>
   <a href="docs/settings-ru.png"><img src="docs/settings-ru.png" width="40%" alt="Настройки QuietMark в браузере на русском"></a>
 </p>
+
+</details>
+
+<details>
+<summary>Verify a copy · Проверить копию</summary>
+
+**QuietMark · @xolinden · `QM-30A01D56-2E67-430D`**  
+Hover over the author in Settings to see the project ID. It is the same for everyone.  
+Наведи курсор на автора в настройках. Метка проекта одинакова для всех.
+
+Download [check-copy.cjs](check-copy.cjs) and [SHA256SUMS](SHA256SUMS) from this repository to the same folder.  
+Скачай оба файла из этого репозитория в одну папку и запусти из неё команду с путём к проверяемой копии.
+
+```sh
+node check-copy.cjs "example.js"
+```
+
+The checker reads the file without executing it. A matching SHA-256 identifies an exact copy of this version. A marker alone is a clue, not proof.  
+Проверка проходит локально без запуска чужого кода. Совпадение SHA-256 означает точную копию этой версии. Метку можно удалить или скопировать отдельно.
 
 </details>
 

@@ -2,7 +2,7 @@
 // @name         QuietMark
 // @author       xolinden
 // @namespace    quietmark.local
-// @version      1.1.1
+// @version      1.1.2
 // @description  Personal keyword highlighting for Discord Web. Rules stay in your userscript manager.
 // @description:ru Личная подсветка слов в Discord Web. Правила хранятся в менеджере скриптов.
 // @license      LicenseRef-QuietMark-No-Sale-1.0
@@ -30,11 +30,14 @@ function addStyle(css) {
 // Free to use, modify and share for free. No sales. Credit is optional.
 // Использование, правки и бесплатное распространение разрешены. Продажа запрещена.
 // License / Условия: https://github.com/L1NDXN/quietmark/blob/main/LICENSE
+// Original project: QuietMark by Discord @xolinden · https://github.com/L1NDXN/quietmark
+// Fixed project ID shared by all copies. Общая метка проекта, не идентификатор пользователя.
+const PROJECT_ID = 'QM-30A01D56-2E67-430D';
 const NAME = 'QuietMark';
 const MESSAGE = '[id^="message-content-"]';
 const PALETTE = ['#ffd166', '#65d6b5', '#93baff', '#ffa1bd'];
 const isServer = () => /^\/channels\/\d+\/\d+(?:\/|$)/.test(location.pathname);
-const key = i => 'quietmark-group-' + i;
+const key = i => PROJECT_ID + '-group-' + i;
 // Add a locale by copying en with a new language code. Keep the keys unchanged.
 // Чтобы добавить язык, скопируйте en под новым кодом и переведите только значения.
 const LOCALES = {
@@ -319,6 +322,7 @@ class QuietMark {
         });
         const help = add(root,'small');
         const credit = add(root,'small');
+        credit.title = NAME + ' · ' + PROJECT_ID + ' · github.com/L1NDXN/quietmark';
         credit.style.cssText = 'opacity:0.82;text-align:center';
         const save = add(root,'button');
         save.type = 'button';
